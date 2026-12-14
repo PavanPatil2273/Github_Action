@@ -1,0 +1,41 @@
+
+name: FastAPI CI Pipeline
+
+# WHEN should GitHub Actions run?
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+# WHAT should GitHub Actions do?
+jobs:
+  test:
+    # WHERE should the job run?
+    runs-on: ubuntu-latest
+
+    # TASKS to perform
+    steps:
+
+      # Step 1: Get our GitHub code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Step 3: Install libraries
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      # Step 4: Run tests
+      - name: Run tests
+        run: pytest
+
+        - name: Build Docker image
+        run: docker build -t my-fastapi-app .
